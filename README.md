@@ -20,7 +20,7 @@ That meant: real authentication, a hardened Postgres data layer, payments, file 
 
 | Area | Delivered |
 |---|---|
-| **Database** | Supabase Postgres — 39 tables, 11 enums, 18 authored migrations on top of the 2-file handoff schema |
+| **Database** | Supabase Postgres — 39 tables, 11 enums, 19 authored migrations on top of the 2-file handoff schema |
 | **Security** | Row-Level Security across every table, verified by a 28-assertion pgTAP suite |
 | **Business logic** | 20+ security-definer RPCs — the only write paths for orders, money, and state |
 | **Payments** | Paystack integration with HMAC-SHA512 webhook verification, idempotent settlement, ledger-style refunds |
@@ -78,6 +78,7 @@ The handoff's key seam was a single data-access module every screen called. I pr
 - **Printer portal** — job accept/decline (decline auto-reroutes to admin), production advancement, proof-photo upload to storage, payout visibility (never retail).
 - **Admin console** — artwork review, printer routing, delivery/rider management, finance (payout approval → release), support-ticket messaging with ball-in-your-court status flow, free-reprint and partial-refund resolution paths, product & promo catalogue management, a real audit-log viewer.
 - **Logistics** — rider assignment, webhook-driven delivery status that reflects onto the order (one-way, never backwards), proof-of-delivery photos served through the existing signed-URL pipeline with zero new frontend code.
+- **Public order tracking** — anonymous users have zero grants on order tables, so `/track` works through a masked security-definer RPC returning only customer-safe fields; the lookup also moved server-side, fixing a handoff page that shipped the entire mock order dataset in the client bundle.
 
 ---
 
